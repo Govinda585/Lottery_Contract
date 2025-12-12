@@ -1,0 +1,11 @@
+{
+  "lib/chainlink": {
+    "rev": "42c74fcd30969bca26a9aadc07463d1c2f473b8c"
+  },
+  "lib/forge-std": {
+    "tag": {
+      "name": "v1.12.0",
+      "rev": "7117c90c8cf6c68e5acce4f09a6b24715cea4de6"
+    }
+  }
+}
