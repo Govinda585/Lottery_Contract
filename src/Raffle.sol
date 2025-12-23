@@ -35,6 +35,7 @@ import {
  * @notice This contract is for creating sample Raffle
  * @dev Implement Chainlink VRFv2.5
  */
+
 contract Raffle is VRFConsumerBaseV2Plus {
     /**
      * Errors
@@ -113,7 +114,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
      * @return upkeepNeeded - true if it's time to restart the lottery
      */
     function checkUpkeep(
-        bytes calldata /* checkData */
+        bytes memory /* checkData */
     ) public view returns (bool upkeepNeeded, bytes memory /* performData */) {
         bool timeHasPassed = ((block.timestamp - s_lastTimeStamp) >= INTERVAL);
         bool isOpen = s_raffleState == RaffleState.OPEN;
@@ -127,6 +128,7 @@ contract Raffle is VRFConsumerBaseV2Plus {
     function performUpkeep() external {
         // check to see if enought time has passed.
         (bool upkeepNeeded, ) = checkUpkeep("");
+
         if (!upkeepNeeded) {
             revert Raffle_UpkeepNotNeeded(
                 address(this).balance,
@@ -174,5 +176,12 @@ contract Raffle is VRFConsumerBaseV2Plus {
      */
     function getEntranceFee() external view returns (uint256) {
         return ENTRANCE_FEE;
+    }
+    function getRaffleState() external view returns (RaffleState) {
+        return s_raffleState;
+    }
+
+    function getPlayers(uint256 indexOfPlayer) external view returns (address) {
+        return s_players[indexOfPlayer];
     }
 }
